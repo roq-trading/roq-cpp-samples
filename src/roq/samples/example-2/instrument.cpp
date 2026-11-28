@@ -69,7 +69,7 @@ void Instrument::operator()(GatewayStatus const &gateway_status) {
       SupportType::MARKET_BY_PRICE,
   };
   // readiness defined by full availability of all required message types
-  auto market_data = gateway_status.available.has_all(required) && gateway_status.unavailable.has_none(required);
+  auto market_data = gateway_status.available.has(required) && gateway_status.unavailable.has_none(required);
   if (utils::update(market_data_, market_data)) {
     log::info("[{}:{}] market_data={}"sv, exchange_, symbol_, market_data_);
   }

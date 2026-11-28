@@ -108,7 +108,7 @@ void Instrument::operator()(GatewayStatus const &gateway_status) {
         SupportType::MARKET_BY_PRICE,
     };
     // readiness defined by full availability of all required message types
-    auto market_data = gateway_status.available.has_all(required) && gateway_status.unavailable.has_none(required);
+    auto market_data = gateway_status.available.has(required) && gateway_status.unavailable.has_none(required);
     if (utils::update(market_data_, market_data)) {
       log::info("[{}:{}] market_data={}"sv, exchange_, symbol_, market_data_);
     }
@@ -126,7 +126,7 @@ void Instrument::operator()(GatewayStatus const &gateway_status) {
         SupportType::POSITION,
     };
     // readiness defined by full availability of all required message types
-    auto order_management = gateway_status.available.has_all(required) && gateway_status.unavailable.has_none(required);
+    auto order_management = gateway_status.available.has(required) && gateway_status.unavailable.has_none(required);
     if (utils::update(order_management_, order_management)) {
       log::info("[{}:{}] order_management={}"sv, exchange_, symbol_, order_management_);
     }
