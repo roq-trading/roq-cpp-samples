@@ -139,7 +139,7 @@ struct Strategy final : public roq::client::Handler {
         .strategy_id = {},
         .side = {},
     };
-    dispatcher_.send(cancel_all_orders, 0);
+    dispatcher_(cancel_all_orders, 0);
   }
 
   // Debug logging.

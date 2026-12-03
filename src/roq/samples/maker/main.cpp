@@ -270,7 +270,7 @@ struct Quote final {
     };
     log::info("[{}] create_order={}"sv, side_, create_order);
     auto helper = [&]() {
-      shared_.dispatcher.send(create_order, 0);
+      shared_.dispatcher(create_order, 0);
       assert(shared_.max_order_id < order_id);
       shared_.max_order_id = order_id;
       assert(order_id_ == 0);
@@ -303,7 +303,7 @@ struct Quote final {
     };
     log::info("[{}] cancel_order={}"sv, side_, cancel_order);
     auto helper = [&]() {
-      shared_.dispatcher.send(cancel_order, 0);
+      shared_.dispatcher(cancel_order, 0);
       (*this)(State::CANCEL);
     };
     try {
@@ -441,7 +441,7 @@ struct Strategy final : public client::Handler {
         .side = {},
     };
     log::info("cancel_all_orders={}"sv, cancel_all_orders);
-    shared_.dispatcher.send(cancel_all_orders, 0);
+    shared_.dispatcher(cancel_all_orders, 0);
   }
 
   void update_quotes() {

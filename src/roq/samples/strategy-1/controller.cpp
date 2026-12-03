@@ -9,6 +9,8 @@
 
 #include "roq/io/sys/scheduler.hpp"
 
+#include "roq/client/factory.hpp"
+
 using namespace std::literals;
 
 namespace roq {
@@ -28,7 +30,7 @@ auto const TIMER_FREQUENCY = 100ms;
 
 namespace {
 auto create_dispatcher(auto &settings, auto &config, auto &context, auto &connections) {
-  return client::Poller::create(settings, config, context, connections);
+  return client::Factory::create_poller(settings, config, context, connections);
 }
 }  // namespace
 
@@ -171,17 +173,17 @@ void Controller::operator()(Event<TradeUpdate> const &event) {
 
 void Controller::operator()(CreateOrder const &create_order, uint8_t source) {
   log::debug("create_order={}, source={}"sv, create_order, source);
-  (*dispatcher_).send(create_order, source);
+  (*dispatcher_)(create_order, source);
 }
 
 void Controller::operator()(ModifyOrder const &modify_order, uint8_t source) {
   log::debug("modify_order={}, source={}"sv, modify_order, source);
-  (*dispatcher_).send(modify_order, source);
+  (*dispatcher_)(modify_order, source);
 }
 
 void Controller::operator()(CancelOrder const &cancel_order, uint8_t source) {
   log::debug("cancel_order={}, source={}"sv, cancel_order, source);
-  (*dispatcher_).send(cancel_order, source);
+  (*dispatcher_)(cancel_order, source);
 }
 
 template <typename T, typename... Args>

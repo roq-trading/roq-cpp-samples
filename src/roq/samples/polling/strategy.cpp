@@ -16,6 +16,8 @@
 
 #include "roq/io/sys/scheduler.hpp"
 
+#include "roq/client/factory.hpp"
+
 using namespace std::literals;
 
 namespace roq {
@@ -34,7 +36,7 @@ auto const WAIT_THIS_LONG_BEFORE_NEXT_STATE_CHANGE = 10s;
 
 namespace {
 auto create_dispatcher(auto &settings, auto &config, auto &context, auto &connections) {
-  return client::Poller::create(settings, config, context, connections);
+  return client::Factory::create_poller(settings, config, context, connections);
 }
 }  // namespace
 
@@ -138,7 +140,7 @@ void Strategy::create_order() {
       .release_time_utc = {},
   };
   try {
-    (*dispatcher_).send(create_order, 0);
+    (*dispatcher_)(create_order, 0);
   } catch (NotConnected const &e) {
     log::fatal("{}"sv, e);
   } catch (NotReady const &e) {
@@ -158,7 +160,7 @@ void Strategy::cancel_order() {
       .release_time_utc = {},
   };
   try {
-    (*dispatcher_).send(cancel_order, 0);
+    (*dispatcher_)(cancel_order, 0);
   } catch (NotConnected const &e) {
     log::fatal("{}"sv, e);
   } catch (NotReady const &e) {

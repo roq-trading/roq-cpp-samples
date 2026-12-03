@@ -110,7 +110,7 @@ void Bridge::operator()(CreateOrder const &create_order) {
         auto source = route.get_source();
         log::debug("create_order={}, source={}"sv, create_order, source);
         order_id_to_source_.emplace(create_order.order_id, source);
-        dispatcher_.send(create_order, source);
+        dispatcher_(create_order, source);
       })) {
   } else {
     log::fatal(R"(Unknown exchange="{}", symbol="{}")"sv, create_order.exchange, create_order.symbol);
@@ -120,7 +120,7 @@ void Bridge::operator()(CreateOrder const &create_order) {
 void Bridge::operator()(ModifyOrder const &modify_order) {
   assert(!std::empty(modify_order.routing_id));
   max_order_id_ = std::max(max_order_id_, modify_order.order_id);
-  if (find_source(modify_order.order_id, [&](auto source) { dispatcher_.send(modify_order, source); })) {
+  if (find_source(modify_order.order_id, [&](auto source) { dispatcher_(modify_order, source); })) {
   } else {
     log::fatal("Unexpected"sv);
   }
@@ -129,7 +129,7 @@ void Bridge::operator()(ModifyOrder const &modify_order) {
 void Bridge::operator()(CancelOrder const &cancel_order) {
   assert(!std::empty(cancel_order.routing_id));
   max_order_id_ = std::max(max_order_id_, cancel_order.order_id);
-  if (find_source(cancel_order.order_id, [&](auto source) { dispatcher_.send(cancel_order, source); })) {
+  if (find_source(cancel_order.order_id, [&](auto source) { dispatcher_(cancel_order, source); })) {
   } else {
     log::fatal("Unexpected"sv);
   }

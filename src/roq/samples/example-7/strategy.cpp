@@ -89,8 +89,8 @@ void Strategy::operator()(Event<TopOfBook> const &event) {
   };
   log::debug("custom_matrix={}"sv, custom_matrix);
   try {
-    dispatcher_.send(custom_metrics, 0);
-    dispatcher_.send(custom_matrix, 0);
+    dispatcher_(custom_metrics, 0);
+    dispatcher_(custom_matrix, 0);
   } catch (NotConnected &) {
   }
 }

@@ -42,7 +42,7 @@ void Producer::run() {
     client::CustomMessage custom_message{
         .message = message,
     };
-    dispatcher_.enqueue(custom_message);
+    dispatcher_(custom_message);
     std::this_thread::sleep_for(100ms);
   }
   log::info("producer was terminated"sv);

@@ -8,6 +8,8 @@
 
 #include "roq/api.hpp"
 
+#include "roq/io/context.hpp"
+
 #include "roq/io/sys/signal.hpp"
 
 #include "roq/client/poller.hpp"
